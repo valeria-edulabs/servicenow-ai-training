@@ -21,6 +21,7 @@ langchain-text-splitters
 langchain-core
 numpy
 langchain-experimental
+langgraph-checkpoint-sqlite
 mcp
 typing_extensions
 openai
@@ -29,3 +30,4 @@ dotenv
 plotly
 deepagents
 pytest
+google-genai>=3.2

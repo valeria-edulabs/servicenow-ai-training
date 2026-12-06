@@ -1,6 +1,7 @@
 import streamlit as st
 import sys
 import os
+import uuid
 
 # Adjust path to import backend correctly
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -19,11 +20,21 @@ st.markdown("Your expert guide to Pekudat Mas Hachnasa, tax calculations, and re
 if "history_by_thread" not in st.session_state:
     st.session_state.history_by_thread = {}
 
+# Generate a fresh thread ID once per browser session
+if "thread_id" not in st.session_state:
+    st.session_state.thread_id = str(uuid.uuid4())
+
+
+def start_new_thread():
+    st.session_state.thread_id = str(uuid.uuid4())
+
+
 # Sidebar settings
 with st.sidebar:
     st.header("⚙️ Configuration")
-    thread_id = st.text_input("Active Thread ID", value="tax_session_1")
-    
+    thread_id = st.text_input("Active Thread ID", key="thread_id")
+    st.button("➕ New Thread", on_click=start_new_thread)
+
     st.markdown("---")
     if st.button("Clear Thread History"):
         st.session_state.history_by_thread[thread_id] = []
