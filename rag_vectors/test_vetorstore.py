@@ -1,4 +1,3 @@
-from rag_vectors.const import EMBEDDING_MODEL
 from data_preprocessing import get_db_dir
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
@@ -11,7 +10,7 @@ load_dotenv()
 
 VECTORSTORE = Chroma(
     persist_directory=get_db_dir(),
-    embedding_function=GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
+    embedding_function=GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 )
 
 retriever = VECTORSTORE.as_retriever(search_kwargs={"k": 3})

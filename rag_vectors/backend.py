@@ -1,4 +1,3 @@
-from rag_vectors.const import EMBEDDING_MODEL
 from data_preprocessing import get_db_dir
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
@@ -9,17 +8,17 @@ from langchain.agents import create_agent
 from langchain_classic.tools.retriever import create_retriever_tool
 
 load_dotenv()
-llm = ChatGoogleGenerativeAI(model="gemini-flash-lite-latest")
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
 
 memory = MemorySaver()
 
 VECTORSTORE = Chroma(
     persist_directory=get_db_dir(),
-    embedding_function=GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
+    embedding_function=GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2")
 )
 
-retriever = VECTORSTORE.as_retriever(search_kwargs={"k": 3})
+retriever = VECTORSTORE.as_retriever(search_kwargs={"k": 5})
 
 retriever_tool = create_retriever_tool(
     retriever,
@@ -64,3 +63,11 @@ def stream(text: str, thread_id: str):
         stream_mode="updates"
     ):
         yield chunk
+
+
+
+def save_graph_png():
+    agent.get_graph().draw_mermaid_png(output_file_path="graph.png")
+
+if __name__ == '__main__':
+    save_graph_png()

@@ -1,4 +1,3 @@
-from const import EMBEDDING_MODEL
 from dotenv import load_dotenv
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -27,6 +26,7 @@ def create_vectorstore():
     print("Loading pdf...")
     loader = PyPDFLoader(file_path=file_path)
     docs = loader.load()
+    # print(docs[0])
 
     # INDEXING: SPLIT
     print("Splitting...")
@@ -35,13 +35,14 @@ def create_vectorstore():
     )
     all_splits = text_splitter.split_documents(docs)
     print(f"Chunks num: {len(all_splits)}")
+    # print(all_splits[5])
 
     # INDEXING: STORE
     print("Creating vector store...")
     db_dir = get_db_dir()
     VECTORSTORE = Chroma.from_documents(
         documents=all_splits,
-        embedding=GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL),
+        embedding=GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2"),
         persist_directory=db_dir # Directory where database files will be saved
     )
 
